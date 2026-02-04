@@ -1,102 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>💘</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{
-  min-height:100vh;
-  font-family:system-ui;
-  overflow:hidden;
+  min-height:100vh;overflow:hidden;font-family:system-ui;
   background:linear-gradient(135deg,#ff9a9e,#fad0c4,#c2e9fb,#fbc2eb);
-  background-size:400% 400%;
-  animation:bg 14s ease infinite;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  background-size:400% 400%;animation:bg 14s ease infinite;
+  display:flex;align-items:center;justify-content:center;
 }
-@keyframes bg{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
-}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
-/* floating hearts */
 .float{
-  position:fixed;
-  bottom:-30px;
-  font-size:22px;
-  opacity:.7;
+  position:fixed;bottom:-30px;font-size:22px;opacity:.75;
   animation:floatUp linear forwards;
 }
-@keyframes floatUp{
-  to{transform:translateY(-120vh) rotate(360deg);opacity:0}
-}
+@keyframes floatUp{to{transform:translateY(-120vh) rotate(360deg);opacity:0}}
 
-/* card */
 .card{
-  background:rgba(255,255,255,.3);
-  backdrop-filter:blur(18px);
-  border-radius:28px;
-  padding:36px 30px;
-  max-width:420px;
-  width:90%;
-  text-align:center;
-  box-shadow:0 25px 70px rgba(0,0,0,.25);
+  background:rgba(255,255,255,.32);backdrop-filter:blur(18px);
+  border-radius:28px;padding:34px 28px;max-width:420px;width:90%;
+  text-align:center;box-shadow:0 25px 70px rgba(0,0,0,.25);
 }
 
-/* teddy */
-.teddy-box{
-  font-size:72px;
-  display:flex;
-  justify-content:center;
-  gap:30px;
-  margin-bottom:10px;
-}
+.scene{position:relative;height:120px;margin-bottom:8px}
 .teddy{
-  animation:bounce 2.4s ease-in-out infinite;
+  position:absolute;font-size:70px;
+  animation:bounce 2.2s ease-in-out infinite;
 }
-.teddy:nth-child(2){animation-delay:1.2s}
-@keyframes bounce{
-  50%{transform:translateY(-12px)}
-}
+.teddy.f{right:18%;animation-delay:1.1s}
+.teddy.m{left:18%}
+@keyframes bounce{50%{transform:translateY(-12px)}}
 
-h1{font-size:2rem;margin:12px 0}
-.sign{opacity:.7;font-size:1rem;margin-bottom:20px}
+h1{font-size:2rem;margin:10px 0}
+.sign{opacity:.7;margin-bottom:18px}
 
-/* buttons */
-.buttons{
-  position:relative;
-  height:60px;
-}
+.buttons{position:relative;height:60px}
 button{
-  padding:14px 28px;
-  border:none;
-  border-radius:999px;
-  font-size:1rem;
-  cursor:pointer;
+  padding:14px 28px;border:none;border-radius:999px;
+  font-size:1rem;cursor:pointer
 }
-#yes{background:#ff4d88;color:white}
-#no{background:white;position:absolute}
+#yes{background:#ff4d88;color:#fff}
+#no{background:#fff;position:absolute}
 
-/* success */
-.success{
-  font-size:1.2rem;
-  opacity:.85;
-}
+.success{font-size:1.2rem;opacity:.85}
 </style>
 </head>
-
 <body>
 
 <div class="card" id="card">
-
-  <div class="teddy-box">
-    <div class="teddy">🧸</div>
-    <div class="teddy">🧸</div>
+  <div class="scene">
+    <div class="teddy m">🧸</div>
+    <div class="teddy f">🧸</div>
   </div>
 
   <h1>Will you be my Valentine? 💘</h1>
@@ -106,38 +64,46 @@ button{
     <button id="yes">YES 💖</button>
     <button id="no">NO</button>
   </div>
-
 </div>
 
 <script>
-/* floating bg */
-const emojis=["💖","✨","🌸","💘","🫶"];
+// floating bg
+const bgEmojis=["💖","✨","🌸","💘","🫶"];
 setInterval(()=>{
   const e=document.createElement("div");
   e.className="float";
-  e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  e.textContent=bgEmojis[Math.floor(Math.random()*bgEmojis.length)];
   e.style.left=Math.random()*100+"%";
   e.style.animationDuration=6+Math.random()*4+"s";
   document.body.appendChild(e);
   setTimeout(()=>e.remove(),10000);
-},500);
+},450);
 
-/* NO tease */
+// playful teddy tease (continuous)
+const m=document.querySelector(".teddy.m");
+const f=document.querySelector(".teddy.f");
+let t=0;
+(function loop(){
+  t+=0.03;
+  m.style.transform=`translate(${Math.sin(t)*18}px,${Math.cos(t)*6}px)`;
+  f.style.transform=`translate(${Math.cos(t)*18}px,${Math.sin(t)*6}px)`;
+  requestAnimationFrame(loop);
+})();
+
+// NO tease
 const no=document.getElementById("no");
 function moveNo(){
-  no.style.transform=`translate(${Math.random()*180-90}px,${Math.random()*50-25}px)`;
+  no.style.transform=`translate(${Math.random()*160-80}px,${Math.random()*50-25}px)`;
   no.textContent=["Hehe 🙈","So close 😳","Nope 😄","Try again 😉"][Math.floor(Math.random()*4)];
 }
 no.addEventListener("mouseover",moveNo);
 no.addEventListener("touchstart",e=>{e.preventDefault();moveNo()});
 
-/* YES */
+// YES
 document.getElementById("yes").onclick=()=>{
-  document.getElementById("card").innerHTML=`
-    <div class="success">💖<br>That was sweet 😌</div>
-  `;
+  document.getElementById("card").innerHTML=
+    `<div class="success">💖<br>That was cute 😌</div>`;
 };
 </script>
-
 </body>
 </html>
